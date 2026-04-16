@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b0f14;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+/* GRID */
+#container {
+    display: grid;
+    grid-template-columns: repeat(3, 260px);
+    gap: 50px;
+    justify-content: center;
+}
+
+/* NODE */
+.node {
+    position: relative;
+    width: 260px;
+    height: 260px;
+}
+
+/* ROADS */
+.road-horizontal {
+    position: absolute;
+    top: 110px;
+    width: 100%;
+    height: 40px;
+    background: #2a2a2a;
+}
+
+.road-vertical {
+    position: absolute;
+    left: 110px;
+    width: 40px;
+    height: 100%;
+    background: #2a2a2a;
+}
+
+/* LANE DIVIDERS */
+.road-horizontal::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    top: 20px;
+    background: white;
+    opacity: 0.4;
+}
+
+.road-vertical::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    left: 20px;
+    background: white;
+    opacity: 0.4;
+}
+
+/* TRAFFIC LIGHT */
+.light-box {
+    position: absolute;
+    top: 95px;
+    left: 120px;
+    background: black;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.light {
+    width: 14px;
+    height: 14px;
+    margin: 3px auto;
+    border-radius: 50%;
+    background: #444;
+}
+
+.red.active { background: red; box-shadow: 0 0 8px red; }
+.yellow.active { background: yellow; box-shadow: 0 0 8px yellow; }
+.green.active { background: lime; box-shadow: 0 0 8px lime; }
+
+/* CAR */
+.car {
+    width: 18px;
+    height: 10px;
+    position: absolute;
+    border-radius: 3px;
+}
+
+/* COLORS */
+.car:nth-child(odd) { background: #00c6ff; }
+.car:nth-child(even) { background: #ffcc00; }
+
+/* LANES (FIXED POSITIONS) */
+.lane-h1 { top: 115px; }  /* upper lane */
+.lane-h2 { top: 130px; }  /* lower lane */
+
+.lane-v1 { left: 115px; } /* left lane */
+.lane-v2 { left: 130px; } /* right lane */
+
+/* MOVEMENT */
+.car.horizontal {
+    animation: moveH linear infinite;
+}
+
+.car.vertical {
+    animation: moveV linear infinite;
+}
+
+@keyframes moveH {
+    from { left: -30px; }
+    to { left: 260px; }
+}
+
+@keyframes moveV {
+    from { top: -30px; }
+    to { top: 260px; }
+}
+
+/* INFO */
+.info {
+    position: absolute;
+    bottom: -40px;
+    width: 100%;
+    font-size: 13px;
+}
